@@ -1,0 +1,28 @@
+# THRONE][LINUX desktop defaults: white, minimal, black ink on white.
+# Compiled into /etc/dconf/db/local by `dconf update` in the desktop hook.
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/backgrounds/throne/white.svg'
+picture-uri-dark='file:///usr/share/backgrounds/throne/white.svg'
+picture-options='zoom'
+primary-color='#ffffff'
+color-shading-type='solid'
+
+[org/gnome/desktop/screensaver]
+picture-uri='file:///usr/share/backgrounds/throne/white.svg'
+picture-options='zoom'
+primary-color='#ffffff'
+color-shading-type='solid'
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-light'
+font-name='Inter 11'
+document-font-name='Inter 11'
+
+[org/gnome/desktop/privacy]
+remember-recent-files=false
+remember-app-usage=false
+report-technical-problems=false
+send-software-usage-stats=false
+
+[org/gnome/system/location]
+enabled=false
