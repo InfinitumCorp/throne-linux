@@ -1,14 +1,14 @@
 # THRONE][LINUX desktop defaults: white, minimal, black ink on white.
 [org.gnome.desktop.background]
-picture-uri=''
-picture-uri-dark=''
-picture-options='none'
+picture-uri='file:///usr/share/backgrounds/throne/white.svg'
+picture-uri-dark='file:///usr/share/backgrounds/throne/white.svg'
+picture-options='zoom'
 primary-color='#ffffff'
 color-shading-type='solid'
 
 [org.gnome.desktop.screensaver]
-picture-uri=''
-picture-options='none'
+picture-uri='file:///usr/share/backgrounds/throne/white.svg'
+picture-options='zoom'
 primary-color='#ffffff'
 color-shading-type='solid'
 
