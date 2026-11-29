@@ -27,8 +27,8 @@ printf 'THRONE][LINUX %s\n' "${THRONE_VERSION}" > /etc/issue.net
 # --- Network: Tor only ----------------------------------------------------
 install -m 0644 /usr/share/throne/etc/torrc /etc/tor/torrc
 install -m 0755 /usr/share/throne/etc/nftables.conf /etc/nftables.conf
-rm -f /etc/resolv.conf
-printf 'nameserver 127.0.0.1\n' > /etc/resolv.conf
+# /etc/resolv.conf is restored by live-build after hooks run, so it is
+# pointed at Tor's DNSPort at boot by /etc/tmpfiles.d/throne-resolv.conf.
 
 # --- Amnesia --------------------------------------------------------------
 # Never swap RAM contents to any disk.

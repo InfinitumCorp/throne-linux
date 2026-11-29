@@ -26,6 +26,8 @@ docker run --rm --privileged \
 	-e THRONE_MIRROR="${THRONE_MIRROR:-}" \
 	-e THRONE_SECURITY_MIRROR="${THRONE_SECURITY_MIRROR:-}" \
 	-e THRONE_WORK=/work \
+	-e HOST_UID="$(id -u)" \
+	-e HOST_GID="$(id -g)" \
 	-e THRONE_OUT=/src/out \
 	-e DEBIAN_FRONTEND=noninteractive \
 	-v "$SRC:/src" \
@@ -38,6 +40,7 @@ docker run --rm --privileged \
 		export THRONE_MIRROR=${THRONE_MIRROR:-http://deb.debian.org/debian/}
 		export THRONE_SECURITY_MIRROR=${THRONE_SECURITY_MIRROR:-http://security.debian.org/debian-security/}
 		/src/scripts/build-live.sh "$0"
+		chown -R "$HOST_UID:$HOST_GID" /src/out
 	' "$FLAVOUR"
 
 cp "$SRC/build-image.digest" "$SRC/out/throne-linux-live-$FLAVOUR-amd64.build-image"
