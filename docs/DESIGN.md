@@ -237,11 +237,12 @@ None. THRONE][LINUX is a privacy-first, amnesic operating system in the same cat
 ## Roadmap
 
 1. **This pass:** design, live ISO (console + desktop) building in CI and booting in QEMU with a self-check.
-2. **Live, next:** Tor bridges and connection assistant, time sync over Tor, browser (VEIL/Tor Browser), boot-menu entries (amnesic / persistence / troubleshooting), graphical persistence setup, memory wipe at shutdown, UEFI + Secure Boot boot test in CI (OVMF), boot-menu path test, official branding.
-3. **Reproducibility:** snapshot-pinned mirrors, digest-pinned container, double-build check.
-4. **Installed edition:** mkosi images (desktop, server), UKI + dm-verity + systemd-sysupdate, TPM2 FDE, Cumulus ID login prototype.
-5. **Signing:** offline release keys, signed ISOs, THRONE apt repository.
-6. **Phone:** depending on William's choice above.
+2. **Live, fixes found by the first boot tests:** Tor currently runs without its AppArmor profile (the kernel logs `apparmor="DENIED" operation="change_onexec" info="label not found" name="system_tor"`); load the profile before Tor starts. The kernel still emits IPv6 multicast packets on interfaces that come up before the IPv6 sysctls apply; the firewall drops them, but IPv6 should be disabled on the kernel command line (`ipv6.disable=1`) too. The CI screenshot shows VT1, not the GNOME session; switch to the session's VT before taking it.
+3. **Live, next:** Tor bridges and connection assistant, time sync over Tor, browser (VEIL/Tor Browser), boot-menu entries (amnesic / persistence / troubleshooting), graphical persistence setup, memory wipe at shutdown, UEFI + Secure Boot boot test in CI (OVMF), boot-menu path test, official branding.
+4. **Reproducibility:** snapshot-pinned mirrors, digest-pinned container, double-build check.
+5. **Installed edition:** mkosi images (desktop, server), UKI + dm-verity + systemd-sysupdate, TPM2 FDE, Cumulus ID login prototype.
+6. **Signing:** offline release keys, signed ISOs, THRONE apt repository.
+7. **Phone:** depending on William's choice above.
 
 ## Sources
 
