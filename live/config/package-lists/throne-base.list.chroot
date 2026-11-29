@@ -1,0 +1,35 @@
+# Shared by every live flavour. Recommends are off (see scripts/build-live.sh),
+# so everything the live system needs is listed explicitly.
+
+# Live system (RAM overlay, live user, boot-time configuration)
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+user-setup
+sudo
+locales
+console-setup
+keyboard-configuration
+
+# Network: everything leaves through Tor (see /usr/share/throne/etc/nftables.conf)
+tor
+nftables
+iproute2
+ca-certificates
+
+# Optional encrypted persistence (live-boot persistence-encryption=luks)
+cryptsetup
+cryptsetup-initramfs
+e2fsprogs
+
+# Mandatory access control
+apparmor
+apparmor-profiles
+
+# Basic tools
+less
+nano
+procps
+kmod
+firmware-linux-free

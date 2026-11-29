@@ -1,0 +1,53 @@
+#!/bin/sh
+# Runs inside the image chroot after all packages are installed.
+# Shared by every live flavour.
+set -eu
+
+# --- Branding -------------------------------------------------------------
+. /usr/share/throne/build-info
+
+cat > /usr/lib/os-release <<EOF
+PRETTY_NAME="THRONE][LINUX ${THRONE_VERSION} (live)"
+NAME="THRONE][LINUX"
+VERSION="${THRONE_VERSION} (live, ${THRONE_FLAVOUR})"
+VERSION_ID="${THRONE_VERSION}"
+ID=throne
+ID_LIKE=debian
+VARIANT="Live ${THRONE_FLAVOUR}"
+VARIANT_ID=live-${THRONE_FLAVOUR}
+HOME_URL="https://github.com/InfinitumCorp/throne-linux"
+BUG_REPORT_URL="https://github.com/InfinitumCorp/throne-linux/issues"
+EOF
+ln -sf ../usr/lib/os-release /etc/os-release
+
+printf 'THRONE][LINUX %s (live, %s) \\l\n\n' "${THRONE_VERSION}" "${THRONE_FLAVOUR}" > /etc/issue
+printf 'THRONE][LINUX %s\n' "${THRONE_VERSION}" > /etc/issue.net
+: > /etc/motd
+
+# --- Network: Tor only ----------------------------------------------------
+install -m 0644 /usr/share/throne/etc/torrc /etc/tor/torrc
+install -m 0755 /usr/share/throne/etc/nftables.conf /etc/nftables.conf
+# /etc/resolv.conf is restored by live-build after hooks run, so it is
+# pointed at Tor's DNSPort at boot by /etc/tmpfiles.d/throne-resolv.conf.
+
+# ifupdown and dhcpcd come in as dependencies, and live-boot configures them
+# for DHCP. They would rewrite /etc/resolv.conf (bypassing Tor DNS) and run a
+# second DHCP client. systemd-networkd (console) or NetworkManager (desktop)
+# handle the network instead.
+systemctl mask networking.service ifup@.service
+
+# --- Amnesia --------------------------------------------------------------
+# Never swap RAM contents to any disk.
+systemctl mask swap.target
+# No background package downloads in a session that forgets everything.
+for t in apt-daily.timer apt-daily-upgrade.timer; do
+	systemctl mask "$t" || true
+done
+
+# --- Services -------------------------------------------------------------
+systemctl enable nftables.service
+systemctl enable tor.service
+systemctl enable apparmor.service
+systemctl enable throne-boot-report.service
+
+chmod 0755 /usr/lib/throne/boot-report /usr/sbin/throne-persistence-create

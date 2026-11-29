@@ -1,0 +1,5 @@
+/build/
+/out/
+/results/
+/build-image.digest
+*.iso

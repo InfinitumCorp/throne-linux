@@ -1,0 +1,14 @@
+[Unit]
+Description=THRONE][LINUX boot self-check (CI only)
+# Only runs when the kernel command line carries throne.ci=1, which the QEMU
+# test in scripts/test-boot-qemu.sh adds. Normal boots skip it.
+ConditionKernelCommandLine=throne.ci=1
+After=multi-user.target tor.service nftables.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/throne/boot-report
+StandardOutput=journal+console
+
+[Install]
+WantedBy=multi-user.target

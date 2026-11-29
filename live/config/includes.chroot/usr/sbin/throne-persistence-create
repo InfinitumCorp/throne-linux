@@ -1,0 +1,57 @@
+#!/bin/sh
+# throne-persistence-create: turn an EXISTING, EMPTY partition into an
+# encrypted THRONE][LINUX persistent volume (LUKS2 + ext4, label "persistence").
+#
+# EXPERIMENTAL, first pass. It does not create or resize partitions; make the
+# partition first (for example in the free space after the live system on the
+# USB stick, or on a second USB stick). Everything on that partition is erased.
+#
+# To use the volume, add this to the kernel command line at the boot menu:
+#     persistence persistence-encryption=luks
+# Only /home is kept (see persistence.conf below). Without those words the
+# session stays fully amnesic, even when the volume exists.
+set -eu
+
+usage() {
+	echo "usage: throne-persistence-create /dev/PARTITION" >&2
+	exit 2
+}
+
+[ "$(id -u)" = 0 ] || { echo "throne-persistence-create: run as root" >&2; exit 1; }
+[ $# -eq 1 ] || usage
+PART=$1
+[ -b "$PART" ] || { echo "$PART is not a block device" >&2; exit 1; }
+[ "$(lsblk -no TYPE "$PART")" = part ] || { echo "$PART is not a partition" >&2; exit 1; }
+
+if findmnt -rno SOURCE | grep -qx "$PART"; then
+	echo "$PART is mounted; refusing" >&2
+	exit 1
+fi
+
+# Refuse to touch the medium the live system is running from.
+LIVE_SRC=$(findmnt -no SOURCE /run/live/medium 2>/dev/null || true)
+if [ -n "$LIVE_SRC" ] && [ "$LIVE_SRC" = "$PART" ]; then
+	echo "$PART holds the running live system; refusing" >&2
+	exit 1
+fi
+
+lsblk -o NAME,SIZE,FSTYPE,LABEL,MODEL "$PART"
+echo
+echo "Everything on $PART will be destroyed."
+printf 'Type ERASE in capital letters to continue: '
+read -r answer
+[ "$answer" = ERASE ] || { echo "Cancelled."; exit 1; }
+
+cryptsetup luksFormat --type luks2 --pbkdf argon2id --label persistence "$PART"
+cryptsetup open "$PART" throne-persistence
+mkfs.ext4 -q -L persistence /dev/mapper/throne-persistence
+
+MNT=$(mktemp -d)
+mount /dev/mapper/throne-persistence "$MNT"
+printf '/home union\n' > "$MNT/persistence.conf"
+chmod 0600 "$MNT/persistence.conf"
+umount "$MNT"
+rmdir "$MNT"
+cryptsetup close throne-persistence
+
+echo "Done. Boot with: persistence persistence-encryption=luks"
