@@ -1,0 +1,10 @@
+// THRONE][LINUX live: never mount or unlock the host computer's internal
+// disks from the desktop. Amnesia means the host disk is left untouched.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
+        action.id == "org.freedesktop.udisks2.encrypted-unlock-system" ||
+        action.id == "org.freedesktop.udisks2.modify-device-system" ||
+        action.id == "org.freedesktop.udisks2.filesystem-fstab") {
+        return polkit.Result.NO;
+    }
+});

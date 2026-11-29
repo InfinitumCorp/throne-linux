@@ -1,0 +1,2 @@
+# Console flavour: no display server. Wired networking comes from
+# systemd-networkd, which ships in the systemd package on trixie.

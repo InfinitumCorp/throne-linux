@@ -1,0 +1,9 @@
+# Give every wired and wireless interface a random MAC address at each boot,
+# so the hardware address of the computer is not seen on the local network.
+[Match]
+Type=ether wlan
+
+[Link]
+MACAddressPolicy=random
+NamePolicy=keep kernel database onboard slot path
+AlternativeNamesPolicy=database onboard slot path

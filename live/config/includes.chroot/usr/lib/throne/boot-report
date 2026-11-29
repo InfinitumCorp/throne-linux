@@ -1,0 +1,59 @@
+#!/bin/sh
+# THRONE][LINUX boot self-check. Started by throne-boot-report.service only
+# when the kernel command line has throne.ci=1. Writes one line per check to
+# the first serial port, then THRONE-BOOT-OK or THRONE-BOOT-FAIL, then powers
+# the machine off so the QEMU test can finish.
+set -u
+
+OUT=/dev/ttyS0
+[ -w "$OUT" ] || OUT=/dev/console
+FAILED=0
+. /usr/share/throne/build-info
+
+say() { printf '%s\n' "$*" > "$OUT"; }
+check() { # check <name> <required:yes|no> <command...>
+	name=$1; required=$2; shift 2
+	if "$@" >/dev/null 2>&1; then
+		say "THRONE-CHECK $name=ok"
+	else
+		say "THRONE-CHECK $name=fail (required=$required)"
+		[ "$required" = yes ] && FAILED=1
+	fi
+}
+
+wait_for() { # wait_for <seconds> <command...>
+	n=$1; shift
+	while [ "$n" -gt 0 ]; do
+		"$@" >/dev/null 2>&1 && return 0
+		sleep 2; n=$((n - 2))
+	done
+	return 1
+}
+
+say "THRONE-REPORT start flavour=${THRONE_FLAVOUR} version=${THRONE_VERSION}"
+say "THRONE-INFO os=$(. /etc/os-release; echo "$PRETTY_NAME")"
+say "THRONE-INFO kernel=$(uname -r)"
+
+check branding        no  grep -q '^ID=throne$' /etc/os-release
+check root-is-ram     yes sh -c '[ "$(findmnt -no FSTYPE /)" = overlay ]'
+check no-swap         yes sh -c '[ -z "$(swapon --noheadings --show)" ]'
+check firewall        yes nft list table inet throne_filter
+check tor-transparent yes nft list table ip throne_nat
+check tor-running     yes wait_for 60 systemctl is-active --quiet tor@default.service
+check apparmor        no  aa-enabled
+check journal-volatile yes test ! -d /var/log/journal/"$(cat /etc/machine-id)"
+
+if [ "$THRONE_FLAVOUR" = desktop ]; then
+	check display-manager yes wait_for 120 systemctl is-active --quiet display-manager.service
+	check gnome-session   yes wait_for 180 pgrep -u throne -x gnome-shell
+fi
+
+if [ "$FAILED" = 0 ]; then
+	say "THRONE-BOOT-OK"
+else
+	say "THRONE-BOOT-FAIL"
+fi
+
+# Leave time for the test harness to take a screenshot, then power off.
+sleep 20
+systemctl poweroff

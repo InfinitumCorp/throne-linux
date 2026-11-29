@@ -1,0 +1,6 @@
+#!/bin/sh
+# Console flavour: wired DHCP via systemd-networkd, boot to a text console.
+set -eu
+
+systemctl enable systemd-networkd.service
+systemctl set-default multi-user.target

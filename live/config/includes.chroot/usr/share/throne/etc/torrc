@@ -1,0 +1,16 @@
+# THRONE][LINUX live Tor configuration.
+# Installed to /etc/tor/torrc by hooks/normal/0100-throne-base.hook.chroot.
+
+# Applications that speak SOCKS (browsers, VEIL later) should use this port.
+SocksPort 127.0.0.1:9050 IsolateDestAddr IsolateDestPort
+
+# Transparent proxy for everything else (see /etc/nftables.conf).
+TransPort 127.0.0.1:9040 IsolateClientAddr IsolateDestAddr
+DNSPort 127.0.0.1:53
+
+# Map .onion names to a private range so transparent connections to them work.
+VirtualAddrNetworkIPv4 10.192.0.0/10
+AutomapHostsOnResolve 1
+
+# Nothing on disk outlives the session anyway; keep Tor's own state small.
+AvoidDiskWrites 1

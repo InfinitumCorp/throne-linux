@@ -1,0 +1,12 @@
+# Desktop flavour: a minimal GNOME session, light theme, black ink on white.
+gdm3
+gnome-shell
+gnome-session
+gnome-console
+nautilus
+gnome-control-center
+network-manager
+dbus-user-session
+polkitd
+libgl1-mesa-dri
+fonts-inter

@@ -1,0 +1,13 @@
+# Console flavour: DHCP on wired interfaces, IPv4 only, no hostname sent.
+[Match]
+Name=en* eth*
+
+[Network]
+DHCP=ipv4
+LinkLocalAddressing=no
+IPv6AcceptRA=no
+
+[DHCPv4]
+SendHostname=no
+UseDNS=no
+UseNTP=no
