@@ -63,6 +63,9 @@ check journal-volatile yes test ! -d /var/log/journal/"$(cat /etc/machine-id)"
 if [ "$THRONE_FLAVOUR" = desktop ]; then
 	check display-manager yes wait_for 120 systemctl is-active --quiet display-manager.service
 	check gnome-session   yes wait_for 180 pgrep -u throne -x gnome-shell
+	# Give the shell time to load and fade in the background before the
+	# harness takes its screenshot (software rendering in CI is slow).
+	sleep 30
 	# Branding defaults compiled into the schemas (memory backend = defaults only),
 	# and what the live user's session actually sees.
 	say "THRONE-INFO schema-bg=$(GSETTINGS_BACKEND=memory gsettings get org.gnome.desktop.background primary-color 2>&1) $(GSETTINGS_BACKEND=memory gsettings get org.gnome.desktop.background picture-uri 2>&1)"
