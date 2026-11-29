@@ -42,12 +42,30 @@ check tor-transparent yes nft list table ip throne_nat
 check dns-via-tor   yes sh -c 'grep -qx "nameserver 127.0.0.1" /etc/resolv.conf && [ "$(grep -c ^nameserver /etc/resolv.conf)" = 1 ]'
 say "THRONE-INFO resolv.conf=$(ls -l /etc/resolv.conf | sed 's/.* \/etc/\/etc/') :: $(grep -v '^#' /etc/resolv.conf | tr '\n' ';')"
 check tor-running    yes wait_for 60 systemctl is-active --quiet tor@default.service
-check apparmor        no  aa-enabled
+check apparmor-loaded yes systemctl is-active --quiet apparmor.service
+say "THRONE-INFO apparmor-enforced=$(aa-status --enforced 2>/dev/null || echo ?) apparmor-complain=$(aa-status --complaining 2>/dev/null || echo ?)"
+check apparmor-enforcing yes sh -c '[ "$(aa-status --enforced)" -gt 0 ]'
+
+label_of() { # label_of <process name>: AppArmor label of its oldest process
+	pid=$(pgrep -o -x "$1") || return 1
+	if [ -r "/proc/$pid/attr/apparmor/current" ]; then
+		cat "/proc/$pid/attr/apparmor/current"
+	else
+		cat "/proc/$pid/attr/current"
+	fi
+}
+say "THRONE-INFO tor-label=$(label_of tor 2>/dev/null || echo none)"
+tor_confined() { label_of tor | grep -q '^system_tor'; }
+check tor-confined    yes tor_confined
+check ipv6-off        yes test ! -e /proc/sys/net/ipv6
 check journal-volatile yes test ! -d /var/log/journal/"$(cat /etc/machine-id)"
 
 if [ "$THRONE_FLAVOUR" = desktop ]; then
 	check display-manager yes wait_for 120 systemctl is-active --quiet display-manager.service
 	check gnome-session   yes wait_for 180 pgrep -u throne -x gnome-shell
+	# Tell the test harness which VT the GNOME session is on, for the screenshot.
+	sid=$(loginctl list-sessions --no-legend 2>/dev/null | awk '$3 == "throne" { print $1; exit }')
+	[ -n "$sid" ] && say "THRONE-INFO session-vt=$(loginctl show-session "$sid" -p VTNr --value)"
 fi
 
 if [ "$FAILED" = 0 ]; then

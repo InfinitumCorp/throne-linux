@@ -203,9 +203,9 @@ Known gaps for the next pass:
 
 Live edition today:
 
-- **Kernel parameters:** `slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off`.
+- **Kernel parameters:** `slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off ipv6.disable=1`.
 - **sysctls** (`/etc/sysctl.d/90-throne-hardening.conf`): `kptr_restrict=2`, `dmesg_restrict=1`, `perf_event_paranoid=3`, no unprivileged BPF, BPF JIT hardening, `kexec_load_disabled=1`, Yama ptrace scope 2, SysRq off, protected FIFOs/regular files/links, no suid core dumps, no ICMP redirects or source routing, TCP timestamps off, IPv6 off.
-- **AppArmor** enabled with Debian's profiles.
+- **AppArmor** enforcing, with Debian's profiles and Tor confined by its `system_tor` profile. Debian's `apparmor.service` skips loading profiles on a Debian Live overlay root, so THRONE][LINUX overrides that condition (`/etc/systemd/system/apparmor.service.d/throne-live.conf`). The CI self-check fails if no profile is enforced or Tor is unconfined.
 - **No swap, volatile journal, no core dumps.**
 - Live user without sudo.
 
@@ -237,7 +237,7 @@ None. THRONE][LINUX is a privacy-first, amnesic operating system in the same cat
 ## Roadmap
 
 1. **This pass:** design, live ISO (console + desktop) building in CI and booting in QEMU with a self-check.
-2. **Live, fixes found by the first boot tests:** Tor currently runs without its AppArmor profile (the kernel logs `apparmor="DENIED" operation="change_onexec" info="label not found" name="system_tor"`); load the profile before Tor starts. The kernel still emits IPv6 multicast packets on interfaces that come up before the IPv6 sysctls apply; the firewall drops them, but IPv6 should be disabled on the kernel command line (`ipv6.disable=1`) too. The CI screenshot shows VT1, not the GNOME session; switch to the session's VT before taking it.
+2. **Live, fixed after the first boot tests:** AppArmor profiles were not loaded at all in the live session, IPv6 was only disabled by sysctl after interfaces came up, and the CI screenshot showed the kernel console instead of GNOME. All three are now fixed and checked in CI.
 3. **Live, next:** Tor bridges and connection assistant, time sync over Tor, browser (VEIL/Tor Browser), boot-menu entries (amnesic / persistence / troubleshooting), graphical persistence setup, memory wipe at shutdown, UEFI + Secure Boot boot test in CI (OVMF), boot-menu path test, official branding.
 4. **Reproducibility:** snapshot-pinned mirrors, digest-pinned container, double-build check.
 5. **Installed edition:** mkosi images (desktop, server), UKI + dm-verity + systemd-sysupdate, TPM2 FDE, Cumulus ID login prototype.

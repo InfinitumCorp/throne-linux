@@ -28,7 +28,7 @@ xorriso -osirrox on -indev "$ISO" \
 	-extract "/live/$INITRD" "$RES/initrd.img" >/dev/null 2>&1
 chmod u+w "$RES/vmlinuz" "$RES/initrd.img"
 
-APPEND="$(tr -d '\n' < "$SRC/live/bootappend" | sed 's/\<quiet\>//') throne.ci=1 console=tty0 console=ttyS0,115200"
+APPEND="$(tr -d '\n' < "$SRC/live/bootappend" | sed 's/\<quiet\>//') throne.ci=1 console=ttyS0,115200"
 echo "==> kernel /live/$KERNEL"
 echo "==> append $APPEND"
 
@@ -67,6 +67,12 @@ for _ in $(seq 1 "$TIMEOUT"); do
 done
 
 if [ "$result" = ok ] || [ "$result" = fail ]; then
+	# For the desktop, bring the GNOME session's VT to the front first.
+	VT=$(grep -a -oE 'THRONE-INFO session-vt=[0-9]+' "$SERIAL" | tail -n 1 | cut -d= -f2 || true)
+	if [ -n "$VT" ] && [ "$VT" -ge 1 ] && [ "$VT" -le 12 ]; then
+		echo "==> switching to VT $VT for the screenshot"
+		echo "sendkey ctrl-alt-f$VT" | socat - "UNIX-CONNECT:$MON" >/dev/null 2>&1 || true
+	fi
 	sleep 5
 	echo "screendump $RES/screen.ppm" | socat - "UNIX-CONNECT:$MON" >/dev/null 2>&1 || true
 	sleep 2
