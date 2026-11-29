@@ -69,6 +69,10 @@ if [ "$THRONE_FLAVOUR" = desktop ]; then
 	say "THRONE-INFO schema-overrides=$(ls /usr/share/glib-2.0/schemas/*.override 2>/dev/null | tr '\n' ' ')"
 	bus=/run/user/$(id -u throne)/bus
 	say "THRONE-INFO user-bg=$(runuser -u throne -- env DBUS_SESSION_BUS_ADDRESS=unix:path=$bus gsettings get org.gnome.desktop.background primary-color 2>&1) $(runuser -u throne -- env DBUS_SESSION_BUS_ADDRESS=unix:path=$bus gsettings get org.gnome.desktop.background picture-uri 2>&1)"
+	journalctl -b --no-pager -o cat _COMM=gnome-shell 2>/dev/null \
+		| grep -i -E 'background|wallpaper|pixbuf|svg|error|warn|critical' | tail -n 25 \
+		| while IFS= read -r line; do say "THRONE-SHELLLOG $line"; done
+	say "THRONE-INFO shell-mode=$(ps -o args= -C gnome-shell 2>/dev/null | tr '\n' '|')"
 	# Tell the test harness which VT the GNOME session is on, for the screenshot.
 	sid=$(loginctl list-sessions --no-legend 2>/dev/null | awk '$3 == "throne" { print $1; exit }')
 	[ -n "$sid" ] && say "THRONE-INFO session-vt=$(loginctl show-session "$sid" -p VTNr --value)"
