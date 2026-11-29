@@ -30,6 +30,12 @@ install -m 0755 /usr/share/throne/etc/nftables.conf /etc/nftables.conf
 # /etc/resolv.conf is restored by live-build after hooks run, so it is
 # pointed at Tor's DNSPort at boot by /etc/tmpfiles.d/throne-resolv.conf.
 
+# ifupdown and dhcpcd come in as dependencies, and live-boot configures them
+# for DHCP. They would rewrite /etc/resolv.conf (bypassing Tor DNS) and run a
+# second DHCP client. systemd-networkd (console) or NetworkManager (desktop)
+# handle the network instead.
+systemctl mask networking.service ifup@.service
+
 # --- Amnesia --------------------------------------------------------------
 # Never swap RAM contents to any disk.
 systemctl mask swap.target

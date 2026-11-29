@@ -40,7 +40,8 @@ check no-swap         yes sh -c '[ -z "$(swapon --noheadings --show)" ]'
 check firewall        yes nft list table inet throne_filter
 check tor-transparent yes nft list table ip throne_nat
 check dns-via-tor   yes sh -c 'grep -qx "nameserver 127.0.0.1" /etc/resolv.conf && [ "$(grep -c ^nameserver /etc/resolv.conf)" = 1 ]'
-check tor-running     yes wait_for 60 systemctl is-active --quiet tor@default.service
+say "THRONE-INFO resolv.conf=$(ls -l /etc/resolv.conf | sed 's/.* \/etc/\/etc/') :: $(grep -v '^#' /etc/resolv.conf | tr '\n' ';')"
+check tor-running    yes wait_for 60 systemctl is-active --quiet tor@default.service
 check apparmor        no  aa-enabled
 check journal-volatile yes test ! -d /var/log/journal/"$(cat /etc/machine-id)"
 
