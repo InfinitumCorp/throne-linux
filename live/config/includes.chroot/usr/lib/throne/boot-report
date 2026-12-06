@@ -60,6 +60,13 @@ check tor-confined    yes tor_confined
 check ipv6-off        yes test ! -e /proc/sys/net/ipv6
 check journal-volatile yes test ! -d /var/log/journal/"$(cat /etc/machine-id)"
 
+# Persistence volume (only present when booted with persistence enabled):
+# report its data cipher; inf512-v1 wants AES-256-XTS with a 512-bit key.
+luks_part=$(lsblk -lno NAME,FSTYPE 2>/dev/null | awk '$2=="crypto_LUKS" { print "/dev/" $1; exit }')
+if [ -n "$luks_part" ]; then
+	say "THRONE-INFO persistence-cipher=$(cryptsetup luksDump "$luks_part" 2>/dev/null | grep -E 'Cipher name|Cipher mode|Key size' | tr '\n' ' ')"
+fi
+
 if [ "$THRONE_FLAVOUR" = desktop ]; then
 	check display-manager yes wait_for 120 systemctl is-active --quiet display-manager.service
 	check gnome-session   yes wait_for 180 pgrep -u throne -x gnome-shell
