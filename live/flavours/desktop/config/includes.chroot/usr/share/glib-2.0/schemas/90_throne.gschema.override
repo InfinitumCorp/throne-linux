@@ -12,10 +12,10 @@ picture-options='zoom'
 primary-color='#ffffff'
 color-shading-type='solid'
 
-[org.gnome.desktop.interface]
-color-scheme='prefer-light'
-font-name='Inter 11'
-document-font-name='Inter 11'
+# Interface defaults (fonts, colors, icons, dock) are owned by the shared
+# 25_throne-ios-style.gschema.override in live/config/includes.chroot;
+# keep this file free of [org.gnome.desktop.interface] keys to avoid
+# duplicate-override conflicts at glib-compile-schemas time.
 
 [org.gnome.desktop.privacy]
 remember-recent-files=false

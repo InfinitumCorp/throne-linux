@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <title>THRONE][LINUX — GDM lock screen, white field (frame 3 of 3)</title>
+  <desc>GDM greeter / gnome-screensaver lock: huge thin clock 96sp Light, date line, ghost avatar circle, hairline password capsule, 'Press any key' caption, THRONE][LINUX™ wordmark bottom-centre. Amnesic honesty: NO fingerprint sensor, NO Face-ID, NO biometric claims of any kind. Light theme only.</desc>
+  <style>
+    text{font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;fill:#161616;}
+    .muted{fill:#52606B}
+    .w7{font-weight:700}.w6{font-weight:600}.w4{font-weight:400}
+    .mark{fill:none;stroke:#161616;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <!-- white field -->
+  <rect x="0" y="0" width="1440" height="900" fill="#FFFFFF"/>
+
+  <!-- date line -->
+  <text x="720" y="300" font-size="17" class="w4 ink" text-anchor="middle" letter-spacing="0.2">Sunday, December 7</text>
+
+  <!-- huge thin clock -->
+  <text x="720" y="428" font-size="96" font-weight="300" text-anchor="middle" letter-spacing="-0.02em">23:42</text>
+
+  <!-- avatar ghost circle -->
+  <g id="avatar">
+    <circle cx="720" cy="540" r="44" fill="#FFFFFF" stroke="#D6DCE1" stroke-width="1.5"/>
+    <circle cx="720" cy="527" r="13" fill="none" stroke="#52606B" stroke-width="3"/>
+    <path d="M697,563 a24,20 0 0 1 46,0" fill="none" stroke="#52606B" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- password capsule -->
+  <g id="passfield">
+    <rect x="580" y="620" width="280" height="40" rx="20" fill="#FFFFFF" stroke="#D6DCE1" stroke-width="1.5"/>
+    <circle cx="608" cy="640" r="5.5" fill="none" stroke="#52606B" stroke-width="1.6"/>
+    <line x1="612" y1="644" x2="616" y2="648" stroke="#52606B" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="630" y="645" font-size="13" class="w4 muted">Enter Password</text>
+    <path d="M822,640 l10,0 m-4,-4 l4,4 -4,4" fill="none" stroke="#52606B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- caption -->
+  <text x="720" y="720" font-size="12" class="w4 muted" text-anchor="middle" letter-spacing="0.6">Press any key</text>
+
+  <!-- wordmark -->
+  <text x="720" y="852" font-size="12" class="w7" text-anchor="middle" letter-spacing="2.2">THRONE][LINUX™</text>
+</svg>

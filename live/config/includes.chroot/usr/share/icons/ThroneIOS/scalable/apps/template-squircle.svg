@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- THRONE][LINUX ThroneIOS template tile: white squircle, black ink diamond lattice (LatticeMark motif). -->
+  <rect x="64" y="64" width="384" height="384" rx="116" fill="#ffffff" stroke="#e6e6e6" stroke-width="4"/>
+  <g fill="#111111">
+    <polygon points="256,136 296,176 256,216 216,176"/>
+    <polygon points="176,216 216,256 176,296 136,256"/>
+    <polygon points="336,216 376,256 336,296 296,256"/>
+    <polygon points="256,296 296,336 256,376 216,336"/>
+  </g>
+</svg>

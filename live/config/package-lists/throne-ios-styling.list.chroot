@@ -1,0 +1,8 @@
+# THRONE][LINUX iOS skin: shared typography for every flavour.
+# Verified against Debian trixie main, 2026-12-07:
+#   * fonts-inter           — trixie (fonts section; already used by desktop flavour too)
+#   * fonts-jetbrains-mono  — 2.304+ds-5, packages.debian.org/trixie/fonts-jetbrains-mono
+# Shell/dock packages live in flavours/desktop .../throne-desktop.list.chroot
+# so this file stays safe to include on every flavour, including console.
+fonts-inter
+fonts-jetbrains-mono

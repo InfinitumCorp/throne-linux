@@ -1,0 +1,49 @@
+{
+  "$comment": "THRONE][LINUX app deck — canonical source of truth. Derived from repos/throne-os/apps/throne-suite/src/main/assets/products.json (edition=all) plus one first-class local app: Fleet Health Console™, which is a SEPARATE APP, not nested in any folder other than the deck itself. Page order = dock+Launchpad order.",
+  "schema": "throne-app-deck.v1",
+  "os": {
+    "name": "THRONE][LINUX",
+    "edition": "ARCH//ANGEL",
+    "style": "macOS-iOS hybrid on GNOME (Debian 13)",
+    "trustLine": "AI-powered. Blockchain-governed™."
+  },
+  "dockOrder": [
+    "ai.infinitum.throne-start",
+    "ai.infinitum.fleet-health-console",
+    "ai.infinitum.cumulus-cloud",
+    "ai.infinitum.veil-vpn",
+    "ai.infinitum.corporation",
+    "ai.infinitum.launchpad"
+  ],
+  "apps": [
+    {
+      "id": "fleet-health-console",
+      "desktopId": "ai.infinitum.FleetHealthConsole.desktop",
+      "name": "Fleet Health Console™",
+      "isNew": true,
+      "separateApp": true,
+      "kind": "native",
+      "exec": "/opt/throne-fleet-console/throne-fleet-console %U",
+      "icon": "ai-infinitum-fleet-health-console",
+      "purpose": "Live health of every THRONE device; agents report, you acknowledge.",
+      "category": "utility",
+      "builtFrom": "../throne-os/windows/fleet-console (electron-builder linux/deb target)"
+    },
+    { "id": "architect", "name": ":\\ARCHITECT\\™", "kind": "web", "url": "https://rchtch.app", "purpose": "AI execution workspace." },
+    { "id": "scalvs", "name": "SCALVS.ai™", "kind": "web", "url": "https://scalvs.app", "purpose": "AI workforce." },
+    { "id": "eidetic", "name": "ei·det·ic™", "kind": "web", "url": "https://infinitumcorporation.ai/products/eidetic", "purpose": "Consent-first camera memory." },
+    { "id": "hrvst", "name": "[HRVST]™", "kind": "web", "url": "https://infinitumcorporation.ai/products/hrvst", "purpose": "Capture inbox and private silo." },
+    { "id": "metatron", "name": "METATRON¹⁰⁰™", "kind": "web", "url": null, "purpose": "Life board and home control.", "gridOnly": true },
+    { "id": "cumulus-id", "name": "+SPCTR™", "kind": "web", "url": "https://id.cumuluscloud.app", "purpose": "AI CRM / identity." },
+    { "id": "cumulus-cloud", "name": "Cumulus://Cloud™", "kind": "web", "url": "https://cumuluscloud.app", "purpose": "Cloud suite incl. Drive and Mail." },
+    { "id": "fabric", "name": "FabriC++™", "kind": "web", "url": "https://infinitumfabric.app", "purpose": "Encrypted rooms and permissioned data." },
+    { "id": "veil-vpn", "name": "VEIL<>™", "kind": "web", "url": "https://infinitumveilvpn.app", "purpose": "Always-on VPN + Tor-first browser; one tile by design (single product surface)." },
+    { "id": "firm-wallet", "name": "$FIRM™ Wallet & DEX", "kind": "web", "url": "https://firmwallet.app", "purpose": "Self-custody wallet." },
+    { "id": "firmament", "name": "$Firmament Network™", "kind": "web", "url": "https://firmnetwork.app", "purpose": "Trust layer ledger stream." },
+    { "id": "project-tokens", "name": "Project Tokens™", "kind": "web", "url": "https://infinitumcorporation.ai", "purpose": "Token registry and verified rewards.", "gridOnly": true },
+    { "id": "corporation", "name": "Infinitum Corporation®", "kind": "web", "url": "https://infinitumcorporation.ai", "purpose": "Company site." },
+    { "id": "launchpad", "name": "Launchpad", "kind": "system", "exec": "throne-launchpad", "icon": "throne-launchpad", "purpose": "All apps grid (system action)." },
+    { "id": "throne-start", "name": "THRONE][LINUX™", "kind": "system", "exec": "throne-menu", "icon": "throne-start-here", "purpose": "System menu at menu-bar left (macOS Apple-menu analogue)." }
+  ],
+  "omittedKeterOnly": ["aether", "onemind", "odin", "odin-daemon", "argus", "eon"]
+}

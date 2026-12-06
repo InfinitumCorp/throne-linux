@@ -1,5 +1,9 @@
 # THRONE][LINUX desktop defaults: white, minimal, black ink on white.
 # Compiled into /etc/dconf/db/local by `dconf update` in the desktop hook.
+# System dconf layer mirroring 25_throne-ios-style.gschema.override
+# (iOS skin) plus the background/privacy blocks owned by this flavour.
+# Both layers are kept identical on purpose: the system-db entry wins over
+# compiled schema defaults, so styling must not drift between them.
 [org/gnome/desktop/background]
 picture-uri='file:///usr/share/backgrounds/throne/white.svg'
 picture-uri-dark='file:///usr/share/backgrounds/throne/white.svg'
@@ -14,9 +18,44 @@ primary-color='#ffffff'
 color-shading-type='solid'
 
 [org/gnome/desktop/interface]
-color-scheme='prefer-light'
+color-scheme='default'
+icon-theme='ThroneIOS'
 font-name='Inter 11'
 document-font-name='Inter 11'
+monospace-font-name='JetBrains Mono 12'
+clock-show-date=true
+show-battery-percentage=true
+enable-hot-corners=false
+
+[org/gnome/desktop/wm/preferences]
+button-layout='close,minimize,maximize:'
+
+[org/gnome/shell]
+enabled-extensions=['dash-to-dock@micxgx.gmail.com']
+# Hero row = design/catalog/throne-apps.json dockOrder minus system-only
+# entries; mirrors 25_throne-ios-style.gschema.override (generated).
+favorite-apps=['ai.infinitum.FleetHealthConsole.desktop','ai.infinitum.cumulus-cloud.desktop','ai.infinitum.veil-vpn.desktop','ai.infinitum.corporation.desktop','ai.infinitum.architect.desktop','ai.infinitum.scalvs.desktop','ai.infinitum.eidetic.desktop','ai.infinitum.hrvst.desktop']
+
+[org/gnome/shell/extensions/dash-to-dock]
+dock-position='BOTTOM'
+dock-fixed=true
+extend-height=false
+dash-max-icon-size=56
+unity-backlit-items=false
+click-action='focus-or-previews'
+show-trash=true
+show-mounts=false
+show-favorites=true
+show-running=true
+
+[org/gnome/desktop/app-folders]
+folder-children=['ai.infinitum.folder.Infinitum']
+
+[org/gnome/desktop/app-folders/folders/ai.infinitum.folder.Infinitum]
+name='Infinitum'
+categories=['X-Infinitum']
+apps=['ai.infinitum.fabric.desktop','ai.infinitum.scalvs.desktop','ai.infinitum.architect.desktop','ai.infinitum.firmament.desktop','ai.infinitum.firm-wallet.desktop','ai.infinitum.cumulus-cloud.desktop','ai.infinitum.cumulus-mail.desktop','ai.infinitum.cumulus-id.desktop','ai.infinitum.veil-vpn.desktop','ai.infinitum.veil-browser.desktop','ai.infinitum.eidetic.desktop','ai.infinitum.hrvst.desktop','ai.infinitum.flower.desktop','ai.infinitum.pollen.desktop','ai.infinitum.academy.desktop','ai.infinitum.corporation.desktop','ai.infinitum.defense.desktop']
+excluded-apps=['ai.infinitum.FleetHealthConsole.desktop']
 
 [org/gnome/desktop/privacy]
 remember-recent-files=false

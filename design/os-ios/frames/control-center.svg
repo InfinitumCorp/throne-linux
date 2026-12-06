@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>THRONE][LINUX — Control Center: Big Sur module-card cluster, zoomed detail (frame 2 of 3)</title>
+  <desc>macOS Big Sur grammar per William refinement 2026-12-07 (supersedes iOS two-column brief): freeform rounded-22 white cards below the right edge of the 24px menu bar. VEIL VPN ON = ink-filled tile with white label; Tor route row; Wi-Fi; LAN isolation; Focus; Display &amp; Brightness paired horizontal sliders; Sound; utility chips incl. amnesic Session wipe. Flat white surfaces — no vibrancy. Dashed grey annotations are non-normative.</desc>
+  <style>
+    text{font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;fill:#161616;}
+    .ink{fill:#161616}.muted{fill:#52606B}.ghost{fill:#FFFFFF}
+    .w7{font-weight:700}.w6{font-weight:600}.w5{font-weight:500}.w4{font-weight:400}
+    .mark{fill:none;stroke:#161616;stroke-linecap:round;stroke-linejoin:round}
+    .markW{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-linejoin:round}
+    .ann{font-size:10px;fill:#8A959E}
+    .leader{stroke:#B7C0C7;stroke-width:1;stroke-dasharray:3 4;fill:none}
+  </style>
+  <defs>
+    <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- stage -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#FFFFFF"/>
+
+  <!-- menu bar context (24px) -->
+  <g id="menubar">
+    <rect x="0" y="0" width="1920" height="24" fill="#FFFFFF"/>
+    <line x1="0" y1="24" x2="1920" y2="24" stroke="#D6DCE1" stroke-width="1"/>
+    <rect x="11" y="7" width="10" height="10" transform="rotate(45 16 12)" fill="none" stroke="#161616" stroke-width="1.6"/>
+    <text x="32" y="16" font-size="13" class="w7" letter-spacing="0.4">THRONE][LINUX™</text>
+    <g stroke="#161616" fill="none" stroke-width="1.6">
+      <path d="M1588,8 l-3,4 3,4 M1596,8 l3,4 -3,4"/>
+      <circle cx="1624" cy="12" r="3.4"/><path d="M1618.5,12 a5.5,5.5 0 0 1 11,0"/>
+      <path d="M1700,15 a9,9 0 0 1 12,0 M1703.5,11.5 a4.5,4.5 0 0 1 5,0"/><circle cx="1706" cy="15.4" r="1.2" fill="#161616" stroke="none"/>
+      <rect x="1728" y="7" width="26" height="11" rx="3.5"/><rect x="1755" y="10" width="2" height="5" rx="1" fill="#161616" stroke="none"/>
+    </g>
+    <rect x="1730.5" y="9.5" width="17" height="6" rx="1.5" fill="#161616"/>
+    <text x="1764" y="16" font-size="12.5" class="w6">87%</text>
+    <g stroke="#161616" stroke-width="1.6" fill="none">
+      <rect x="1798" y="7.5" width="15" height="8" rx="3"/><rect x="1798" y="16.5" width="15" height="8" rx="3"/>
+    </g>
+    <circle cx="1660" cy="9" r="2.4" fill="#2454DD"/>
+    <text x="1892" y="16" font-size="12.5" class="w6" text-anchor="end">Sun 7 Dec 00:00</text>
+  </g>
+
+  <!-- ================= CONTROL CENTER CLUSTER ================= -->
+  <!-- Card A — Connectivity (2×2 quadrant tiles, Big Sur grammar) -->
+  <g id="ccConnectivity">
+    <rect x="1496" y="48" width="340" height="232" rx="22" fill="#FFFFFF" stroke="#D6DCE1" filter="url(#cardShadow)"/>
+    <!-- t1 VEIL VPN: ON state = INK fill -->
+    <g>
+      <rect x="1512" y="64" width="148" height="94" rx="14" fill="#161616"/>
+      <path class="markW" stroke-width="2.6" d="M1528,86 l-4,5 4,5 M1535,86 l4,5 -4,5"/>
+      <text x="1524" y="122" font-size="13" class="w6 ghost">VEIL VPN</text>
+      <text x="1524" y="140" font-size="10.5" fill="#E7EAEE">Connected · routed</text>
+      <circle cx="1648" cy="78" r="4" fill="#2454DD"/><!-- live-status dot -->
+    </g>
+    <!-- t2 Wi-Fi -->
+    <g>
+      <rect x="1672" y="64" width="148" height="94" rx="14" fill="#F2F2F7"/>
+      <g stroke="#161616" fill="none" stroke-width="2.6">
+        <path d="M1694,104 a14,14 0 0 1 20,0 M1698,99 a8,8 0 0 1 12,0"/><circle cx="1704" cy="105" r="1.8" fill="#161616" stroke="none"/>
+      </g>
+      <text x="1684" y="132" font-size="13" class="w6 ink">Wi-Fi</text>
+      <text x="1684" y="148" font-size="10.5" class="muted w4">HotelGuest</text>
+    </g>
+    <!-- t3 Tor route -->
+    <g>
+      <rect x="1512" y="170" width="148" height="94" rx="14" fill="#F2F2F7"/>
+      <g stroke="#161616" fill="none" stroke-width="2.4">
+        <circle cx="1536" cy="197" r="4.6"/><path d="M1529,197 a7,7 0 0 1 14,0"/>
+      </g>
+      <text x="1552" y="202" font-size="13" class="w6 ink">Tor</text>
+      <text x="1524" y="238" font-size="10.5" class="muted w4">Route · exit node de7</text>
+    </g>
+    <!-- t4 LAN isolation -->
+    <g>
+      <rect x="1672" y="170" width="148" height="94" rx="14" fill="#F2F2F7"/>
+      <g stroke="#161616" fill="none" stroke-width="2.6">
+        <rect x="1694" y="190" width="18" height="14" rx="3"/><line x1="1703" y1="204" x2="1703" y2="210"/>
+        <line x1="1716" y1="186" x2="1724" y2="186" stroke-dasharray="2 3"/>
+      </g>
+      <text x="1684" y="238" font-size="10.5" class="muted w4">LAN · isolated</text>
+      <text x="1684" y="222" font-size="13" class="w6 ink">LAN link</text>
+    </g>
+  </g>
+
+  <!-- Card B — Focus -->
+  <g id="ccFocus">
+    <rect x="1496" y="292" width="340" height="92" rx="22" fill="#FFFFFF" stroke="#D6DCE1" filter="url(#cardShadow)"/>
+    <circle cx="1546" cy="338" r="28" fill="#F2F2F7"/>
+    <path class="mark" stroke-width="3" d="M1546,326 a12.5,12.5 0 1 0 9,21 a10,10 0 0 1 -9,-21 Z"/>
+    <text x="1592" y="332" font-size="15" class="w6">Focus</text>
+    <text x="1592" y="352" font-size="12" class="muted w4">Off</text>
+    <path class="mark" stroke-width="2.4" d="M1808,330 l7,8 -7,8"/>
+  </g>
+
+  <!-- Card C — Display & Brightness (paired horizontal sliders) -->
+  <g id="ccDisplay">
+    <rect x="1496" y="396" width="340" height="124" rx="22" fill="#FFFFFF" stroke="#D6DCE1" filter="url(#cardShadow)"/>
+    <!-- sun large + track -->
+    <circle cx="1530" cy="436" r="7" fill="none" stroke="#161616" stroke-width="2.4"/>
+    <g stroke="#161616" stroke-width="2"><path d="M1530,423 L1530,419 M1530,449 L1530,453 M1517,436 L1513,436 M1543,436 L1547,436"/></g>
+    <rect x="1568" y="429" width="240" height="14" rx="7" fill="rgba(60,60,67,0.12)"/>
+    <rect x="1568" y="429" width="168" height="14" rx="7" fill="#161616"/>
+    <!-- sun small + track -->
+    <circle cx="1530" cy="480" r="4.5" fill="none" stroke="#161616" stroke-width="2.4"/>
+    <g stroke="#161616" stroke-width="2"><path d="M1530,471 L1530,468 M1530,489 L1530,492 M1521,480 L1518,480 M1539,480 L1542,480"/></g>
+    <rect x="1568" y="473" width="240" height="14" rx="7" fill="rgba(60,60,67,0.12)"/>
+    <rect x="1568" y="473" width="108" height="14" rx="7" fill="#161616"/>
+  </g>
+
+  <!-- Card D — Sound -->
+  <g id="ccSound">
+    <rect x="1496" y="532" width="340" height="100" rx="22" fill="#FFFFFF" stroke="#D6DCE1" filter="url(#cardShadow)"/>
+    <path class="mark" stroke-width="2.6" d="M1521,582 l8,0 10,-9 0,18 -10,-9 Z"/>
+    <path class="mark" stroke-width="2.2" d="M1546,574 a9,9 0 0 1 0,16"/>
+    <rect x="1568" y="575" width="240" height="14" rx="7" fill="rgba(60,60,67,0.12)"/>
+    <rect x="1568" y="575" width="84" height="14" rx="7" fill="#161616"/>
+  </g>
+
+  <!-- Utility chips row (small round toggles) -->
+  <g id="ccChips">
+    <circle cx="1552" cy="672" r="28" fill="#F2F2F7"/>
+    <path class="mark" stroke-width="2.6" d="M1544,664 a10.5,10.5 0 1 0 8,-3.5 l0,-4 m0,4 l3.5,-3.5"/>
+    <text x="1552" y="716" font-size="10" class="ann" text-anchor="middle">Session wipe</text>
+    <circle cx="1632" cy="672" r="28" fill="#F2F2F7"/>
+    <g class="mark" stroke-width="2.4"><rect x="1622" y="662" width="20" height="20" rx="4"/><circle cx="1632" cy="672" r="6.5"/></g>
+    <text x="1632" y="716" font-size="10" class="ann" text-anchor="middle">Screenshot</text>
+    <circle cx="1712" cy="672" r="28" fill="#F2F2F7"/>
+    <path class="mark" stroke-width="2.6" d="M1712,658 a13,13 0 1 0 13,13"/><line x1="1712" y1="658" x2="1712" y2="671" class="mark" stroke-width="2.6"/>
+    <text x="1712" y="716" font-size="10" class="ann" text-anchor="middle">Sleep</text>
+  </g>
+
+  <!-- ================= NON-NORMATIVE ANNOTATION LAYER ================= -->
+  <g id="annotations">
+    <path class="leader" d="M1836,60 C1852,52 1856,50 1866,50"/>
+    <text x="1870" y="53" class="ann">r 22</text>
+    <path class="leader" d="M1480,158 C1440,150 1420,148 1400,148"/>
+    <text x="1332" y="151" class="ann" text-anchor="end">ON toggle = ink fill, white label</text>
+    <path class="leader" d="M1666,280 L1666,292"/>
+    <text x="1666" y="308" class="ann" text-anchor="middle">gap 12</text>
+    <path class="leader" d="M1496,70 C1460,80 1450,84 1430,90"/>
+    <text x="1300" y="94" class="ann" text-anchor="end">module card 340 × h · hairline #D6DCE1</text>
+    <text x="1666" y="768" class="ann" text-anchor="middle">● status dot = accent #2454DD — dots-only law</text>
+  </g>
+
+  <!-- ================= SPEC NOTE PANEL (left stage) ================= -->
+  <g id="specPanel">
+    <text x="96" y="128" font-size="22" class="w6" letter-spacing="-0.2">Control Center — module cards</text>
+    <text x="96" y="156" font-size="13" class="w4 muted">Big Sur grammar · zoomed 1:1 detail on the right · THRONE substitutions in ink</text>
+    <g font-size="14" class="w4">
+      <text x="96" y="216">· Freeform cluster of white r22 cards under the right menu-bar edge — no outer sheet.</text>
+      <text x="96" y="248">· Connectivity card carries the OS privacy posture: VEIL VPN tile (ink = ON), Tor</text>
+      <text x="112" y="270">route label, Wi-Fi row, LAN-isolation chip.</text>
+      <text x="96" y="302">· Focus card, paired Display/Brightness sliders and Sound remain horizontal capsules</text>
+      <text x="112" y="324">(iOS vertical sliders superseded by William's mac-first refinement).</text>
+      <text x="96" y="356">· Utility chips include Session wipe — the amnesic shutdown affordance, first-class.</text>
+      <text x="96" y="388">· No frosted glass anywhere: flat translucent white only (deviation D1).</text>
+    </g>
+    <!-- token swatches -->
+    <g>
+      <rect x="96" y="432" width="28" height="28" rx="8" fill="#161616"/><text x="136" y="450" font-size="11" class="w6">#161616 ink / ON</text>
+      <rect x="96" y="472" width="28" height="28" rx="8" fill="#F2F2F7" stroke="#D6DCE1"/><text x="136" y="490" font-size="11" class="w6">#F2F2F7 group fill</text>
+      <rect x="96" y="512" width="28" height="28" rx="8" fill="#FFFFFF" stroke="#D6DCE1"/><text x="136" y="530" font-size="11" class="w6">#FFFFFF field · hairline #D6DCE1</text>
+      <circle cx="110" cy="570" r="6" fill="#2454DD"/><text x="136" y="574" font-size="11" class="w6">#2454DD — dots ONLY</text>
+      <text x="96" y="640" font-size="11" class="w4 muted">frame 2 of 3 · design/os-ios/frames/control-center.svg</text>
+    </g>
+  </g>
+</svg>

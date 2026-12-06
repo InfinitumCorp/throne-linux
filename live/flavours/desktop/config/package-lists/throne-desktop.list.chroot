@@ -11,3 +11,9 @@ dconf-cli
 polkitd
 libgl1-mesa-dri
 fonts-inter
+# iOS-style bottom dock: trixie binary package name is gnome-shell-extension-dashtodock
+# (dash-to-dock v100; verified packages.debian.org/trixie/gnome-shell-extension-dashtodock,
+# NOT "gnome-shell-extension-dash-to-dock" which does not exist in Debian).
+gnome-shell-extension-dashtodock
+# desktop-file-validate used by hooks/9000-throne-ios-styling.hook.chroot
+desktop-file-utils

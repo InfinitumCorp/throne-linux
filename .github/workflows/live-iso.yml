@@ -14,6 +14,32 @@ permissions:
   contents: read
 
 jobs:
+  ios-integration:
+    # Static checks for the iOS-style deck: schema keys verified upstream,
+    # launcher integrity, ThroneIOS theme resolution, package-list format.
+    # Independent of the build matrix on purpose; never blocks console+desktop
+    # beyond its own red/green status.
+    name: iOS integration checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out canonical products.json (single source of truth)
+        uses: actions/checkout@v4
+        with:
+          repository: InfinitumCorp/throne-os
+          ref: main # canonical products.json (branch cursor/throne-km4-layer-9d8d no longer exists on origin)
+          path: throne-os
+
+      - name: Verify committed launchers match products.json
+        run: python3 scripts/gen-product-launchers.py --check
+        env:
+          THRONE_PRODUCTS_JSON: ${{ github.workspace }}/throne-os/apps/throne-suite/src/main/assets/products.json
+
+      - name: Run iOS-integration checks
+        run: python3 scripts/check-ios-integration.py
+
   build-and-boot:
     name: Build and boot (${{ matrix.flavour }})
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}

@@ -1,0 +1,107 @@
+#!/bin/sh
+# THRONE][LINUX — iOS skin integration checks (shared hook, all flavours).
+#
+# Installs NOTHING (packages come from live/config/package-lists and the
+# desktop flavour). This hook:
+#   1. recompiles GSettings schemas so our ai.infinitum.* namespace and the
+#      25_throne-ios-style.gschema.override defaults land in gschemas.compiled;
+#   2. compiles the system dconf database when the desktop flavour's dconf
+#      keyfiles are present (/etc/dconf/db/local.d);
+#   3. validates EVERY usr/share/applications/ai.infinitum.*.desktop launcher
+#      with desktop-file-validate and fails loudly (non-zero) on any error;
+#   4. sanity-checks the ThroneIOS icon theme skeleton;
+#   5. does NOT touch favourites or other settings here — defaults are seeded
+#      exclusively through gschema overrides / dconf keyfiles, never via
+#      `gsettings set` commands.
+set -eu
+
+SCHEMA_DIR="/usr/share/glib-2.0/schemas"
+APP_DIR="/usr/share/applications"
+ICON_DIR="/usr/share/icons/ThroneIOS"
+# electron-builder linux deb (executableName throne-fleet-console) installs
+# the app under /opt/throne-fleet-console/ per integration lock-in 2026-12-07.
+FLEET_CONSOLE_BIN="/opt/throne-fleet-console/throne-fleet-console"
+
+ios_log() { printf '[throne-ios] %s\n' "$*"; }
+failures=0
+
+# --- 1. GSettings schema compilation ---------------------------------------
+if [ -d "${SCHEMA_DIR}" ]; then
+	if command -v glib-compile-schemas >/dev/null 2>&1; then
+		glib-compile-schemas "${SCHEMA_DIR}"
+		ios_log "schemas compiled (${SCHEMA_DIR}/gschemas.compiled)"
+	else
+		# Console flavour may not carry the glib tools; the package trigger
+		# still compiles schemas at install time, so warn instead of failing.
+		ios_log "WARNING: glib-compile-schemas unavailable; relying on libglib trigger"
+	fi
+	for f in \
+		"${SCHEMA_DIR}/25_throne-ios-style.gschema.override" \
+		"${SCHEMA_DIR}/ai.infinitum.throne.gschema.xml"; do
+		if [ ! -f "${f}" ]; then
+			echo "throne-ios: FATAL: shipped schema source missing: ${f}" >&2
+			exit 1
+		fi
+	done
+else
+	echo "throne-ios: FATAL: ${SCHEMA_DIR} absent — cannot apply iOS skin defaults" >&2
+	exit 1
+fi
+
+# --- 2. System dconf database (desktop flavour keyfiles) ---------------------
+if [ -d /etc/dconf/db/local.d ] && command -v dconf >/dev/null 2>&1; then
+	dconf update
+	ios_log "system dconf database updated"
+else
+	ios_log "no system dconf keyfiles in this flavour; skipping dconf update"
+fi
+
+# --- 3. Infinitum launchers: validate loudly ---------------------------------
+if command -v desktop-file-validate >/dev/null 2>&1; then
+	count=0
+	for f in "${APP_DIR}"/ai.infinitum.*.desktop; do
+		[ -e "${f}" ] || continue # glob did not expand -> none present
+		count=$((count + 1))
+		if ! desktop-file-validate "${f}"; then
+			failures=$((failures + 1))
+			ios_log "INVALID launcher: ${f}"
+		fi
+	done
+	if [ "${count}" -eq 0 ]; then
+		echo "throne-ios: FATAL: no ai.infinitum.*.desktop launchers found in ${APP_DIR}" >&2
+		exit 1
+	fi
+	ios_log "validated ${count} Infinitum launcher(s)"
+	if [ ! -f "${APP_DIR}/ai.infinitum.FleetHealthConsole.desktop" ]; then
+		echo "throne-ios: FATAL: Fleet Health Console launcher missing" >&2
+		exit 1
+	fi
+	# The native fleet-console binary arrives via its own deb later; its
+	# absence in this image build is expected, warn only.
+	if [ ! -x "${FLEET_CONSOLE_BIN}" ]; then
+		ios_log "NOTE: ${FLEET_CONSOLE_BIN} not present yet (fleet-console deb ships separately)"
+	fi
+else
+	echo "throne-ios: FATAL: desktop-file-validate not installed (add desktop-file-utils)" >&2
+	exit 1
+fi
+
+# --- 4. ThroneIOS icon theme skeleton ----------------------------------------
+for p in \
+	"${ICON_DIR}/index.theme" \
+	"${ICON_DIR}/scalable/places/start-here-throne.svg" \
+	"${ICON_DIR}/scalable/places/throne-start-here.svg" \
+	"${ICON_DIR}/scalable/apps/template-squircle.svg" \
+	"${ICON_DIR}/scalable/apps/ai-infinitum-fleet-health-console.svg"; do
+	if [ ! -f "${p}" ]; then
+		echo "throne-ios: FATAL: ThroneIOS theme file missing: ${p}" >&2
+		exit 1
+	fi
+done
+ios_log "ThroneIOS icon theme skeleton intact"
+
+if [ "${failures}" -gt 0 ]; then
+	echo "throne-ios: ${failures} invalid desktop file(s) — failing build" >&2
+	exit 1
+fi
+ios_log "iOS styling integration complete"
