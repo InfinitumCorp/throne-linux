@@ -1,0 +1,24 @@
+[Icon Theme]
+Name=ThroneIOS
+Name[en]=ThroneIOS
+Comment=THRONE][LINUX iOS-style icon skin — white squircles, black ink
+Inherits=Adwaita
+Example=template-squircle
+
+# Every directory listed here exists in this theme; keeping this exact is
+# what stops GTK from warning about missing theme directories.
+Directories=scalable/places,scalable/apps
+
+[scalable/places]
+Size=96
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Places
+
+[scalable/apps]
+Size=96
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Applications

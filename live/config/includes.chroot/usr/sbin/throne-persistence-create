@@ -42,7 +42,14 @@ printf 'Type ERASE in capital letters to continue: '
 read -r answer
 [ "$answer" = ERASE ] || { echo "Cancelled."; exit 1; }
 
-cryptsetup luksFormat --type luks2 --pbkdf argon2id --label persistence "$PART"
+# inf512-v1 "512-bit key material": the data cipher is pinned to
+# AES-256-XTS (which consumes a 512-bit key as two 256-bit halves) so the
+# default does not silently negotiate a 256-bit cipher on some cryptsetup
+# versions. Key derivation stays Argon2id (64 MiB as cryptsetup's default).
+cryptsetup luksFormat --type luks2 \
+	--cipher aes-xts-plain64 --key-size 512 \
+	--pbkdf argon2id --label persistence "$PART"
+cryptsetup open "$PART" throne-persistence
 cryptsetup open "$PART" throne-persistence
 mkfs.ext4 -q -L persistence /dev/mapper/throne-persistence
 
@@ -52,6 +59,10 @@ printf '/home union\n' > "$MNT/persistence.conf"
 chmod 0600 "$MNT/persistence.conf"
 umount "$MNT"
 rmdir "$MNT"
+
+# Show the user the cipher parameters actually in use (inf512-v1 pins the data
+# cipher to AES-256-XTS with a 512-bit key; see the comment at luksFormat).
+cryptsetup luksDump "$PART" | grep -E 'Cipher name|Cipher mode|Key size|PBKDF' | sed 's/^/  /'
 cryptsetup close throne-persistence
 
 echo "Done. Boot with: persistence persistence-encryption=luks"

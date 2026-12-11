@@ -1,0 +1,124 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "name": "THRONE][LINUX — OS iOS-styled token set (W3C DTCG)",
+    "version": "1.0.0",
+    "generated": "2026-12-07T00:00:00+03:00",
+    "author": "Infinitum Corporation® — os-design collaborator",
+    "supersedes": null,
+    "notes": [
+      "Accent law: #2454DD appears as DOTS ONLY (status dots, badges' markers, record points). Never fills buttons, selections, links or banners.",
+      "Toggle/selection ON state is INK (#161616) with white content — ink-first discipline overrides macOS accent-everywhere convention.",
+      "Traffic-light colors are allowed ONLY as window control buttons; monochrome ink fallback token provided for high-contrast/amnesic kiosk variants.",
+      "No frosted glass: every 'translucent' surface here is flat semi-opaque white with NO backdrop blur."
+    ]
+  },
+  "color": {
+    "$type": "color",
+    "field": {
+      "white": { "value": "#FFFFFF", "description": "White Field Law: desktop, settings panes, launchpad stage, lock screen background." },
+      "groupFill": { "value": "#F2F2F7", "description": "iOS grouped gray fill for OFF toggles, inset cards, sliders' tracks." },
+      "neutralPane": { "value": "#F5F5F7", "description": "macOS-style detail pane behind grouped lists in System Settings reference layout." }
+    },
+    "ink": { "value": "#161616", "description": "Primary ink: text, glyph marks, toggle-ON fill, primary buttons, window controls (mono)." },
+    "muted": { "value": "#52606B", "description": "Secondary text, captions, placeholder text, non-normative annotations." },
+    "hairline": { "value": "#D6DCE1", "description": "1px strokes on white surfaces: trays, capsules, dividers, tiles, ghost fields." },
+    "separator": { "value": "rgba(60,60,67,0.12)", "description": "iOS-grade separators between rows/groups; sits above groupFill." },
+    "accent": {
+      "value": "#2454DD",
+      "description": "Brand blue — DOTS ONLY. Status dot on live connections, NEW-badge marker, page-dot current state MAY be ink instead. Forbidden as: button fills, link text, selection highlight, banner tint."
+    },
+    "scrim": {
+      "launchpad": { "value": "rgba(255,255,255,0.97)", "description": "App Grid/Launchpad scrim over the plain stage. Flat white, zero blur — deviation D1 vs macOS." },
+      "dockTray": { "value": "rgba(255,255,255,0.92)", "description": "Dock tray fill; hairline stroke above it. No vibrancy." },
+      "quickPanel": { "value": "rgba(255,255,255,0.98)", "description": "Quick Settings / Control Center panel fill." }
+    },
+    "trafficLight": {
+      "red": { "value": "#FF5F57", "description": "Close button fill. Allowed ONLY as window-control buttons." },
+      "yellow": { "value": "#FEBC2E", "description": "Minimize button fill. Allowed ONLY as window-control buttons." },
+      "green": { "value": "#28C840", "description": "Zoom/maximize button fill. Allowed ONLY as window-control buttons." },
+      "monoFallback": { "value": "#161616", "description": "Monochrome traffic lights (ink outlines) for HC variant / brand-pure captures; default builds use the colour trio per mac affordance ruling 2026-12-07." }
+    },
+    "status": {
+      "success": { "value": "#0F8A6A", "description": "Corporate success green; OS surfaces prefer ink glyphs + dots, this is reserved for Fleet Health Console data viz." },
+      "alert": { "value": "#B34040", "description": "Alert red from ODIN status palette; used sparingly in console apps, never in shell chrome." }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "tile": { "value": "22%", "description": "Squircle-law corner radius as fraction of tile side (HydratedTile.kt: size.minDimension * 0.22f). At 104px icon => 23px; at 56px dock icon => 12px." },
+    "window": { "value": "10px", "description": "SSD/CSD window corners; no titlebar gradients." },
+    "control": { "value": "50%", "description": "Pills, capsules-as-controls, toggle knobs, small round toggles." },
+    "banner": { "value": "20px", "description": "Notification banner corners." },
+    "dockTray": { "value": "26px", "description": "Floating dock tray corners (mac tray grammar)." },
+    "ccCard": { "value": "22px", "description": "Control Center module card corners." },
+    "chip": { "value": "14px", "description": "Inner connectivity quadrants / small rounded chips inside module cards." },
+    "searchCapsule": { "value": "18px", "description": "Spotlight-style search capsule (36px tall => perfect stadium)." }
+  },
+  "size": {
+    "$type": "dimension",
+    "hairline": { "value": "1px", "description": "The only stroke width for chrome rules." },
+    "topBar": { "value": "24px", "description": "Menu-bar height, Sonoma-proportioned." },
+    "menubarInkSize": { "value": "13px", "description": "Status/menu item text size in the 24px bar (17sp was superseded by the mac-menu-bar refinement; 13sp keeps 4.5:1+ contrast with breathing room)." },
+    "dockIcon": { "value": "56px", "description": "Dash icon size." },
+    "gridIcon": { "value": "104px", "description": "App Grid tile side (folders/opened views)." },
+    "gridCellPitchX": { "value": "256px", "description": "6-column App Grid column pitch (pages hold <= 24 cells)." },
+    "gridRowsPerPageMax": { "value": "4", "description": "iPadOS-Launchpad hybrid: max 6x4 = 24 icons per page." },
+    "bannerMaxWidth": { "value": "420px", "description": "Notification banner max width." },
+    "focusRing": { "value": "2px", "description": "Keyboard focus ring width; colour = ink, offset 2px. Blue stays dots-only, so focus is achromatic by design." }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "micro": { "value": "4px", "description": "Optical nudges only." },
+    "xs": { "value": "8px", "description": "Icon-in-chip insets." },
+    "s": { "value": "16px", "description": "Card padding, dock tray padding." },
+    "m": { "value": "24px", "description": "Module-card internal padding, screen margins." },
+    "l": { "value": "32px", "description": "Between module groups." },
+    "xl": { "value": "48px", "description": "Section separation inside full-screen views." },
+    "xxl": { "value": "64px", "description": "Grid zone margins." },
+    "hero": { "value": "96px", "description": "Lock-screen / LargeTitle staging distance." }
+  },
+  "font": {
+    "family": {
+      "value": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+      "type": "fontFamily",
+      "description": "Inter everywhere in OS chrome (docs/DESIGN.md branding). SVG frames declare Helvetica/Arial fallbacks for file:// safety."
+    },
+    "familyMono": {
+      "value": ["JetBrains Mono", "DejaVu Sans Mono", "monospace"],
+      "type": "fontFamily",
+      "description": "Console/Terminal only; never in chrome."
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "LargeTitle": {
+      "value": { "fontFamily": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"], "fontWeight": 700, "fontSize": "34px", "lineHeight": "41px", "letterSpacing": "-0.01em" }
+    },
+    "Title1": {
+      "value": { "fontFamily": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"], "fontWeight": 600, "fontSize": "28px", "lineHeight": "34px", "letterSpacing": "-0.01em" }
+    },
+    "Title2": {
+      "value": { "fontFamily": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"], "fontWeight": 600, "fontSize": "22px", "lineHeight": "28px", "letterSpacing": "-0.008em" }
+    },
+    "Headline": {
+      "value": { "fontFamily": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"], "fontWeight": 600, "fontSize": "17px", "lineHeight": "22px", "letterSpacing": "0" }
+    },
+    "Body": {
+      "value": { "fontFamily": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"], "fontWeight": 400, "fontSize": "17px", "lineHeight": "22px", "letterSpacing": "0" }
+    },
+    "Footnote": {
+      "value": { "fontFamily": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"], "fontWeight": 400, "fontSize": "13px", "lineHeight": "18px", "letterSpacing": "0" }
+    },
+    "Caption": {
+      "value": { "fontFamily": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"], "fontWeight": 400, "fontSize": "12px", "lineHeight": "16px", "letterSpacing": "0" }
+    }
+  },
+  "motion": {
+    "$type": "other",
+    "durationBase": { "value": "200ms", "description": "Open/close, banner slide. Range 150–300ms ease-out (Apple-native rhythm)." },
+    "durationReveal": { "value": "300ms", "description": "Launchpad/folder zoom reveal." },
+    "reducedMotion": { "value": "crossfade-100ms-or-none", "description": "Reduced-motion profile: org.gnome.desktop.interface enable-animations=false replaces movement with instant states; nothing depends on animation to be understood." },
+    "soundPolicy": { "value": "none", "description": "Sound-less interactions: audible-bell false, event sounds false. Silence is a feature (amnesic, hotel desks, shared rooms)." }
+  }
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  THRONE][LINUX own GSettings namespace (ai.infinitum.*).
+
+  Only keys defined in THIS file may be used under the ai.infinitum.throne
+  schema; everything else must reference upstream trixie schemas.
+  Compiled with glib-compile-schemas together with the .gschema.override
+  files next to it.
+-->
+<schemalist>
+  <schema id="ai.infinitum.throne" path="/org/gnome/shell/extensions/throne/">
+    <key name="edition" type="s">
+      <default>'ARCH//ANGEL'</default>
+      <summary>THRONE edition identity</summary>
+      <description>
+        Edition string following THRONE][OS editions: ARCH//ANGEL is the
+        public build; ^KETER builds are private and configured outside this
+        repository (see docs/DESIGN.md, Branding).
+      </description>
+    </key>
+    <key name="trust-line-visible" type="b">
+      <default>true</default>
+      <summary>Whether the trust line indicator is visible</summary>
+      <description>
+        Controls visibility of the THRONE trust-line status element in
+        Infinitum surfaces that read this key.
+      </description>
+    </key>
+  </schema>
+</schemalist>
